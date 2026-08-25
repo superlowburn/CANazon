@@ -1,4 +1,4 @@
-// True North popup: show live counts for the active tab and toggle the filter.
+// CANazon popup: show live counts for the active tab and toggle the filter.
 // Talks to the content script directly (no tab URL / host permission needed).
 'use strict';
 

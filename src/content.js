@@ -1,4 +1,4 @@
-// True North content script — clean-room. Scans Amazon search tiles, frosts
+// CANazon content script — clean-room. Scans Amazon search tiles, frosts
 // non-Canadian listings (Strict), badges Canadian ones with a flag, keeps a
 // live count, and re-scans on infinite scroll. No network.
 (function () {
@@ -9,7 +9,7 @@
   if (globalThis.__TN_RAN__) return;
   globalThis.__TN_RAN__ = true;
 
-  console.log('[TrueNorth] content script loaded', {
+  console.log('[CANazon] content script loaded', {
     hasConfig: !!globalThis.TN_CONFIG,
     hasDetector: !!globalThis.TNDetector,
     hasCanadaData: !!globalThis.CANADIAN_BRANDS_RAW,
@@ -43,6 +43,10 @@
     if (tile.querySelector('.tn-overlay')) return;
     var ov = document.createElement('div');
     ov.className = 'tn-overlay' + (madeInUSA ? ' tn-made-us' : '');
+    var x = document.createElement('span');
+    x.className = 'tn-us-x';
+    x.textContent = '×';
+    x.setAttribute('aria-hidden', 'true');
     var pill = document.createElement('button');
     pill.className = 'tn-reveal';
     pill.type = 'button';
@@ -54,6 +58,7 @@
       tile.classList.remove(cfg.frostClass);
       if (ov.parentNode) ov.parentNode.removeChild(ov);
     });
+    ov.appendChild(x);
     ov.appendChild(pill);
     // Tile needs positioning context for the absolute overlay.
     var cs = getComputedStyle(tile);
@@ -68,7 +73,10 @@
     if (tile.querySelector('.tn-badge')) return;
     var b = document.createElement('div');
     b.className = 'tn-badge' + (entry.madeInCanada ? ' tn-made' : ' tn-owned');
-    b.textContent = '🍁';
+    var leaf = document.createElement('span');
+    leaf.className = 'tn-maple';
+    leaf.setAttribute('aria-hidden', 'true');
+    b.appendChild(leaf);
     var label = entry.madeInCanada ? 'Made in Canada' : 'Canadian-owned (made abroad)';
     if (entry.tags && entry.tags.length) label += ' · ' + entry.tags.join(', ');
     b.title = entry.name + ' — ' + label;
@@ -131,7 +139,7 @@
   function start() {
     globalThis.TNDetector.init();
     scan();
-    console.log('[TrueNorth] first scan complete', counts);
+    console.log('[CANazon] first scan complete', counts);
     var mo = new MutationObserver(function (muts) {
       for (var i = 0; i < muts.length; i++) {
         var added = muts[i].addedNodes || [];

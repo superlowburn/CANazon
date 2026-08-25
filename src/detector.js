@@ -1,4 +1,4 @@
-// True North detector — clean-room. Three-state classifier per listing:
+// CANazon detector — clean-room. Three-state classifier per listing:
 //   'canadian' -> flag badge (seek it)
 //   'us'       -> frost (avoid it)
 //   null       -> neutral (non-US import / unknown; left untouched)

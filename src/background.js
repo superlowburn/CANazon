@@ -1,4 +1,4 @@
-// True North service worker (MV3). Relays live counts from content scripts to
+// CANazon service worker (MV3). Relays live counts from content scripts to
 // the toolbar badge and the popup. No network, no storage of browsing data.
 // Content scripts inject declaratively (see manifest content_scripts) — no host
 // permissions, so Chrome auto-runs them on Amazon with no per-site opt-in.
