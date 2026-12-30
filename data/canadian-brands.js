@@ -1,13 +1,10 @@
 // AUTO-GENERATED — regenerate with `node scripts/harvest-buycanadian.mjs`.
 // Source: r/BuyCanadian community wiki (https://www.reddit.com/r/BuyCanadian/wiki/directories/)
-//   Harvested 2026-08-24; community revisions Feb–Aug 2025.
+//   Harvested 2026-12-30. Brands: 1211 (882 made-in-Canada, 329 Canadian-owned/made-abroad).
 //   Data © the r/BuyCanadian community, used with attribution. Facts (brand names)
 //   are not themselves copyrightable; this project's CODE is MIT. See README.
 //
-// Format: one brand per line, pipe-delimited:  name|madeInCanada(1/0)|categories|tags
-//   madeInCanada=0 means the wiki flags (*) that the brand manufactures some/most/all
-//   of its products OUTSIDE Canada (still a Canadian-owned company — shown, not frosted).
-// To add/fix a brand: edit a line below and open a PR. Keep it alphabetical.
+// Format: name|madeInCanada(1/0)|categories|tags
 globalThis.CANADIAN_BRANDS_RAW = `
 1000 Islands Soap Co|1|cosmeticsandtoiletries|
 18 Wait’s Twinning Collection|1|clothingandaccessories|
@@ -24,10 +21,10 @@ globalThis.CANADIAN_BRANDS_RAW = `
 A Bronze Age|0|clothingandaccessories|
 Aaron O'Bryan / AOB|1|cosmeticsandtoiletries|
 AARTech Canada|1|electronics|
+Abaka|1|clothingandaccessories|
 Absobu Drinkware|0|furnitureandhomegoods|
 Ace Hill|1|coffeeteaandalcohol|
 Adhere To|0|clothingandaccessories|
-Aesom|0|furnitureandhomegoods|
 AG Care|1|cosmeticsandtoiletries|
 Ahiri|0|clothingandaccessories|
 Airhole|0|clothingandaccessories|
@@ -90,6 +87,7 @@ Baa Baazaar|1|furnitureandhomegoods|
 Baden Coffee Company|1|coffeeteaandalcohol|
 Baffin|0|clothingandaccessories|
 Balzacs Cofee Roasters|1|coffeeteaandalcohol|
+Bambi and Birdie|0|clothingandaccessories|woman-owned,sustainable
 Banditry Cider|1|coffeeteaandalcohol|
 Bare Knitwear|0|clothingandaccessories|
 Barelux Skincare|1|cosmeticsandtoiletries|
@@ -135,6 +133,7 @@ BN3TH|0|clothingandaccessories|
 Bodybag by Jude|1|clothingandaccessories|
 Boff Wall Beds|1|furnitureandhomegoods|
 Boffo Bag Co|1|clothingandaccessories|
+Boldiva Silk Bonnets|1|cosmeticsandtoiletries|woman-owned
 Book Hug Press|1|entertainment|
 Boreal Folk|1|cosmeticsandtoiletries|
 Boreal Heartland|1|coffeeteaandalcohol|
@@ -151,6 +150,7 @@ Brickworks Distillery|1|coffeeteaandalcohol|
 Bridge Bike Works|1|sportshobbiesandoutdoors|
 Bruinwood Distillery|1|coffeeteaandalcohol|
 Brulerie Du Quai|1|coffeeteaandalcohol|
+BRUSH Salon|0|cosmeticsandtoiletries|
 Brute Barber Co|1|cosmeticsandtoiletries|
 Bulwark Cider|1|coffeeteaandalcohol|
 Bumper Crop Cider|1|coffeeteaandalcohol|
@@ -205,11 +205,13 @@ Citizen Tea|1|coffeeteaandalcohol|
 CityTV|1|entertainment|
 Clamour Clothing|1|clothingandaccessories|
 Classic Edge|1|cosmeticsandtoiletries|
+Clay Moo Clay Kits|1|sportshobbiesandoutdoors|
 Clay Warehouse|0|sportshobbiesandoutdoors|
 Clek|1|babyandkids|
 Clionadh Cosmetics|1|cosmeticsandtoiletries|
 Cloud 9 PJs|0|clothingandaccessories|
 Coach House Books|1|entertainment|
+Coast Outdoors|0|sportshobbiesandoutdoors|
 Coast to Coast Coffee|1|coffeeteaandalcohol|
 Coastal Coffee Company|1|coffeeteaandalcohol|
 Coco Village|0|babyandkids,clothingandaccessories|
@@ -270,6 +272,7 @@ Design Republic|1|furnitureandhomegoods|
 Dessert By Deb|1|coffeeteaandalcohol|
 Deux Lions|1|clothingandaccessories|
 Deux par Deux|0|clothingandaccessories|
+Devi Arts Collective|1|clothingandaccessories|woman-owned,sustainable
 Devlyn van Loon|1|clothingandaccessories|
 Dispatch coffee|1|coffeeteaandalcohol|
 Distinctly Tea|1|coffeeteaandalcohol|
@@ -292,6 +295,7 @@ Dunrobin Distilleries|1|coffeeteaandalcohol|
 Duntroon Cider|1|coffeeteaandalcohol|
 Durham Furniture|1|furnitureandhomegoods|
 Dutil Denim|0|clothingandaccessories|
+Dwelly Prefab Homes|1|homeimprovement|
 East Coast Lifestyle|0|clothingandaccessories|
 East Van Bees|1|cosmeticsandtoiletries|
 Ebb and Flow Candles|1|furnitureandhomegoods|
@@ -318,6 +322,7 @@ Elora Distilling Company|1|coffeeteaandalcohol|
 Elran|1|furnitureandhomegoods|
 Ember Wellness|1|cosmeticsandtoiletries|
 Emery and Opal|1|clothingandaccessories|
+EMMII The Brand|1|cosmeticsandtoiletries|woman-owned
 Encircled|1|clothingandaccessories|
 Endy|1|furnitureandhomegoods|
 Epoch Coffee|1|coffeeteaandalcohol|
@@ -337,6 +342,7 @@ Faber Snowshoes|1|sportshobbiesandoutdoors|
 Fable|0|furnitureandhomegoods|
 Fantasy Soapworks|1|cosmeticsandtoiletries|
 Fantom Wallets|1|clothingandaccessories|
+Faun Studio|1|clothingandaccessories|
 Fawcett Mattress|1|furnitureandhomegoods|
 FH Munitions|1|sportshobbiesandoutdoors|
 Field and Forest|1|sportshobbiesandoutdoors|
@@ -345,6 +351,7 @@ Fire Belly Tea|1|coffeeteaandalcohol|
 Fittes Filters|1|furnitureandhomegoods|
 Fity Coolers|0|furnitureandhomegoods|
 Flansberrium Fabrications|1|sportshobbiesandoutdoors|
+Float-Eh|0|sportshobbiesandoutdoors|
 Floem Tea|1|coffeeteaandalcohol|
 Flow Hair Care|1|cosmeticsandtoiletries|
 Fluance|0|electronics|
@@ -357,11 +364,13 @@ Forged Fly Fishing|0|sportshobbiesandoutdoors|
 Found|1|furnitureandhomegoods|
 Four O’Clock Teas|1|coffeeteaandalcohol|
 Foxy Originals|1|clothingandaccessories|
+Framar Tools & Supplies|0|cosmeticsandtoiletries|
 Framework Bikes|1|sportshobbiesandoutdoors|
 Franc Laure|1|cosmeticsandtoiletries|
 Fratello|1|coffeeteaandalcohol|
 Free Label|1|clothingandaccessories|
 Frequency Podcast Network|1|entertainment|
+Frere Du Nord|1|clothingandaccessories|
 Friday Socks|0|clothingandaccessories|
 Frind|1|coffeeteaandalcohol|
 Frontenac Outfitters|0|sportshobbiesandoutdoors|
@@ -430,6 +439,7 @@ Hello Oregano|1|furnitureandhomegoods|
 Hemlock and Oak|1|sportshobbiesandoutdoors|
 Henri Et Victoria|1|cosmeticsandtoiletries|
 Henson Shaving|1|cosmeticsandtoiletries|
+Hernest Project Sleepwear|0|clothingandaccessories|woman-owned,sustainable
 Herschel|0|clothingandaccessories|
 Hertel|1|furnitureandhomegoods|
 Heys Luggage|0|clothingandaccessories|
@@ -491,6 +501,11 @@ Jouviance|1|cosmeticsandtoiletries|
 JP Wiser's|1|coffeeteaandalcohol|
 JS Customs|1|furnitureandhomegoods|
 Jumping Bean|1|coffeeteaandalcohol|
+June and Papi|0|furnitureandhomegoods|woman-owned
+June Home Supply|0|furnitureandhomegoods|
+June Swimwear|1|clothingandaccessories|
+Junipurr|0|clothingandaccessories|
+Juno Mattress|1|furnitureandhomegoods|
 Just Be Woodsy|1|furnitureandhomegoods|
 Just Tea|1|coffeeteaandalcohol|
 Just Us! Coffee Roasters Co-o|1|coffeeteaandalcohol|
@@ -519,6 +534,7 @@ Kip Sleepwear|0|clothingandaccessories|
 Kiriki Press|1|sportshobbiesandoutdoors|
 Kismet|1|furnitureandhomegoods|
 Kits Eyewear|1|clothingandaccessories|
+Kiyoko Beauty|0|cosmeticsandtoiletries|
 Kline|0|furnitureandhomegoods|
 Kluane Mountaineering|1|clothingandaccessories|
 KMS Tools|0|homeimprovement|
@@ -536,6 +552,7 @@ KR3 Bats|1|sportshobbiesandoutdoors|
 Kroft|1|furnitureandhomegoods|
 Kroma Acrylics|1|sportshobbiesandoutdoors|
 Kruch Customs|1|sportshobbiesandoutdoors|
+La Mimiland PJs|0|clothingandaccessories|
 La Petite Ferme du Mouton Noir|1|clothingandaccessories|
 La Vie En Rose|0|clothingandaccessories|
 Laboratories Druide|1|cosmeticsandtoiletries|
@@ -571,6 +588,7 @@ Level Six Watersports|0|sportshobbiesandoutdoors|
 Libra|1|coffeeteaandalcohol|
 Life Unpacked|0|cosmeticsandtoiletries|
 Lifeform Office Chairs|1|furnitureandhomegoods|
+Lifted Exercise Equipment|0|sportshobbiesandoutdoors|woman-owned
 Lija|1|clothingandaccessories|
 Lillicity|1|furnitureandhomegoods|
 Lilly and Frank|1|babyandkids|
@@ -578,7 +596,9 @@ Linen Way|1|furnitureandhomegoods|
 Little and Lively|1|clothingandaccessories|
 Little Brown Jug|1|coffeeteaandalcohol|
 Little Imperfections|1|clothingandaccessories|
+Little Pepites|0|clothingandaccessories|
 Live for Tomorrow|1|furnitureandhomegoods|
+Living Beauty|0|cosmeticsandtoiletries|
 Living Space Vancouver|0|furnitureandhomegoods|
 Livom|0|clothingandaccessories,furnitureandhomegoods|
 Local Laundry|1|clothingandaccessories|
@@ -594,9 +614,11 @@ Long and McQuade|0|sportshobbiesandoutdoors|
 Long Way Homestead Yarn|1|sportshobbiesandoutdoors|
 Lonsdale Leather|1|sportshobbiesandoutdoors|
 Lontreau|1|cosmeticsandtoiletries|
+Looby Doo|0|babyandkids,clothingandaccessories|
 Loon Lagoon|0|clothingandaccessories|
 Lorette Lingerie|1|clothingandaccessories|
 Lorne's Coats|0|clothingandaccessories|
+Loui Pre-Poo Drops|1|cosmeticsandtoiletries|
 Loulou Lollipop|0|babyandkids,clothingandaccessories|
 Love Natural Bath|1|cosmeticsandtoiletries|
 Love Ur Self|1|cosmeticsandtoiletries|
@@ -618,6 +640,7 @@ Mademade|0|clothingandaccessories|
 Magpie Jewellery|0|clothingandaccessories|
 Maguire|0|clothingandaccessories|woman-owned
 Main Street Knits|1|clothingandaccessories|
+Maison Margan|1|cosmeticsandtoiletries|woman-owned
 Maison Wolfberry|1|cosmeticsandtoiletries|
 Malivoire|1|coffeeteaandalcohol|
 Malo Bands|1|clothingandaccessories|
@@ -627,6 +650,7 @@ Maple Ridge Armoury|1|sportshobbiesandoutdoors|
 Mararamiro|0|furnitureandhomegoods|
 Marcelle|1|cosmeticsandtoiletries|
 Marée Chandelles|1|cosmeticsandtoiletries|
+Marigold Montreal|1|clothingandaccessories|woman-owned
 Marionette Winery|1|coffeeteaandalcohol|
 Mariposa Bicycles|1|sportshobbiesandoutdoors|
 Maritime Naturals|0|cosmeticsandtoiletries|
@@ -702,11 +726,12 @@ My Design Republic|1|furnitureandhomegoods|
 My Essentia|1|furnitureandhomegoods|
 My Tickie|0|furnitureandhomegoods|
 Myka Designs|1|clothingandaccessories|
+Myni|1|furnitureandhomegoods|woman-owned,vegan,sustainable
 NAD|0|electronics|
 Nada Toothbrush|1|cosmeticsandtoiletries|
 Naked & Famous Denim|1|clothingandaccessories|
 Naked Bicycles|1|sportshobbiesandoutdoors|
-Nala Care|1|cosmeticsandtoiletries|woman-owned
+Nala Care Deodorant|1|cosmeticsandtoiletries|woman-owned
 Namaste|0|clothingandaccessories|
 Namkins Reusables|1|furnitureandhomegoods|
 Nanoleaf|0|electronics|
@@ -730,7 +755,7 @@ Nice Shoes|0|clothingandaccessories|vegan
 Nightshade Corsets|1|clothingandaccessories|
 Nk'Mip Cellars|1|coffeeteaandalcohol|
 No Boats On Sunday|1|coffeeteaandalcohol|
-No Pong|1|cosmeticsandtoiletries|
+No Pong Deodorant|1|cosmeticsandtoiletries|
 Nobel Arts|0|sportshobbiesandoutdoors|
 Noémiah|0|clothingandaccessories|
 Noize|0|clothingandaccessories|
@@ -761,6 +786,7 @@ OLA Bamboo|1|cosmeticsandtoiletries|
 Old Hippy Wood Products|1|furnitureandhomegoods|
 Olé|1|coffeeteaandalcohol|
 Oleka Canvas|0|furnitureandhomegoods|
+Oligo|0|cosmeticsandtoiletries|
 Om|1|cosmeticsandtoiletries|
 Omaiki|1|babyandkids|
 ONE of ZERO|0|electronics|
@@ -784,6 +810,7 @@ Outway Socks|0|clothingandaccessories|
 Pajar|1|clothingandaccessories|
 Pallet Coffee Roasters|1|coffeeteaandalcohol|
 Palliser|0|furnitureandhomegoods|
+Paper Label|0|clothingandaccessories|woman-owned
 Paradigm|1|electronics|
 Paraphrase|1|cosmeticsandtoiletries|
 Park Distillery|1|coffeeteaandalcohol|
@@ -792,7 +819,7 @@ Parkhurst|1|clothingandaccessories|
 Parliament Furniture|0|furnitureandhomegoods|
 Partake|1|coffeeteaandalcohol|
 Patent 5 Gin|1|coffeeteaandalcohol|
-Paume|0|cosmeticsandtoiletries|
+Paume Handcare|0|cosmeticsandtoiletries|
 PEI Brewing Co|1|coffeeteaandalcohol|
 Pela|1|electronics|
 Pelee Island Winery|1|coffeeteaandalcohol|
@@ -805,12 +832,14 @@ Phoenix Soap|1|cosmeticsandtoiletries|
 Phytosurgence|1|cosmeticsandtoiletries|
 Pillitteri Estates|1|coffeeteaandalcohol|
 Pilot|1|coffeeteaandalcohol|
+Pine & Co. Picnic Gear|0|sportshobbiesandoutdoors|
 Pink Solution|1|furnitureandhomegoods|
 Pinook Home|0|furnitureandhomegoods|
 Pixie Mood|0|clothingandaccessories|
 Plainsman Clay|1|sportshobbiesandoutdoors|
 Plantish|1|furnitureandhomegoods|
 Plenty|0|clothingandaccessories|
+Ploom|0|babyandkids,clothingandaccessories|sustainable
 Pluck Teas|1|coffeeteaandalcohol|
 PoCo Soap Co|1|cosmeticsandtoiletries|
 Point Zero|0|clothingandaccessories|
@@ -877,6 +906,7 @@ Reunion|1|coffeeteaandalcohol|
 Reversa|1|cosmeticsandtoiletries|
 Revol Cares|0|clothingandaccessories|
 Rig ‘n Gig|1|babyandkids|
+Rinox Concrete|1|homeimprovement|
 River Stone Naturals|1|cosmeticsandtoiletries|
 Riversol|1|cosmeticsandtoiletries|
 RiverTV|1|entertainment|
@@ -886,6 +916,7 @@ Rocky Mountain Soap Co|1|cosmeticsandtoiletries|
 Rogue Wave|1|coffeeteaandalcohol|
 Rolgear|1|homeimprovement|
 Rollingdale Cycles|1|sportshobbiesandoutdoors|
+Rope Shop|0|sportshobbiesandoutdoors|
 Rotta Bags|0|clothingandaccessories|
 Routine|1|cosmeticsandtoiletries|
 Rove Concepts|0|furnitureandhomegoods|
@@ -910,6 +941,7 @@ Salton Appliances|0|furnitureandhomegoods|
 Salty Face|1|cosmeticsandtoiletries|
 Salus Kayaking|1|sportshobbiesandoutdoors|
 Sandbagger Seltzer|1|coffeeteaandalcohol|
+Sapiens Child|1|babyandkids|
 Sappho Cosmetics|1|cosmeticsandtoiletries|
 Saute Mouton|1|clothingandaccessories|
 SAXX Underwear|0|clothingandaccessories|
@@ -938,9 +970,11 @@ Siiri & Stone|1|clothingandaccessories|
 Silk Road Tea|1|coffeeteaandalcohol|
 Silver Jeans|0|clothingandaccessories|
 Silver Swallow|1|coffeeteaandalcohol|
+Silver Wax Automotive Care|1|sportshobbiesandoutdoors|
 Simile|1|cosmeticsandtoiletries|
 Simon Chang|0|clothingandaccessories|
 Simons|0|furnitureandhomegoods|
+Sip Saunas|1|furnitureandhomegoods|
 Sisters Sage|1|cosmeticsandtoiletries|
 Skin Essence|1|cosmeticsandtoiletries|
 Skoah|1|cosmeticsandtoiletries|
@@ -948,6 +982,7 @@ Sḵwálwen Botanicals|1|cosmeticsandtoiletries|woman-owned
 Sleeping Giant Brewery|1|coffeeteaandalcohol|
 Sloane Fine Tea Merchants|1|coffeeteaandalcohol|
 Smart Bottle|1|furnitureandhomegoods|
+Smart Tiles Peel & Stick|1|homeimprovement|
 Smile Tiger Coffee Roasters|1|coffeeteaandalcohol|
 Smith Farms|1|cosmeticsandtoiletries|
 Smoking Lily|1|clothingandaccessories|
@@ -964,7 +999,9 @@ Soje|1|clothingandaccessories|
 Sol Kyst Eyewear|1|clothingandaccessories|
 Solios Watches|1|clothingandaccessories|
 Somedays|1|cosmeticsandtoiletries|
+SONDR Deodorant|1|cosmeticsandtoiletries|woman-owned,sustainable
 Sons of Vancouver|1|coffeeteaandalcohol|
+SOOTSOAP Decontamination Products|1|cosmeticsandtoiletries|woman-owned
 Sorel|0|clothingandaccessories|
 Sounding Stone Glazes|0|sportshobbiesandoutdoors|
 South Shore|0|furnitureandhomegoods|
@@ -1004,6 +1041,7 @@ Style Crete|1|furnitureandhomegoods|
 Style Garage|1|furnitureandhomegoods|
 Stylus Sofas|0|furnitureandhomegoods|
 Subtext|1|coffeeteaandalcohol|
+Suncoat MADE IN CA|1|cosmeticsandtoiletries|
 Sundays|0|furnitureandhomegoods|
 Super Deodorant|1|cosmeticsandtoiletries|
 SuperChannel+|1|entertainment|
@@ -1017,6 +1055,7 @@ Suzanne Ferris Bags|1|clothingandaccessories|woman-owned
 Suzy Shier / Le Chateau|0|clothingandaccessories|
 SwearNet|1|entertainment|
 Swede Kitchens|1|homeimprovement|
+Swish Janitorial|1|furnitureandhomegoods|
 T by Daniel|1|coffeeteaandalcohol|
 T-Lab|1|sportshobbiesandoutdoors|
 Tallow & Steel|1|cosmeticsandtoiletries|
@@ -1040,6 +1079,8 @@ The Algonquin Tea Co|1|coffeeteaandalcohol|
 The Apartment|0|furnitureandhomegoods|
 The Chesterfield Shop|0|furnitureandhomegoods|
 The Foam Shop|1|furnitureandhomegoods|
+The Future Is Bamboo|0|cosmeticsandtoiletries|sustainable
+The Kitschy Cactus|1|clothingandaccessories|woman-owned
 The Library Specialty Coffee|1|coffeeteaandalcohol|
 The Naked Leaf|1|coffeeteaandalcohol|
 The Newfoundland Distillery Company|1|coffeeteaandalcohol|
@@ -1052,11 +1093,12 @@ The Tea Haus|1|coffeeteaandalcohol|
 The Village Homestead|0|cosmeticsandtoiletries|
 The Wicked Bee|1|cosmeticsandtoiletries|
 The Wild Tribe|0|sportshobbiesandoutdoors|
+Theraluxe Home Wellness|1|furnitureandhomegoods|
 Therm|0|clothingandaccessories|
 Theseus|0|clothingandaccessories|
 Thief & Bandit|1|clothingandaccessories|
 Thigh Society|0|clothingandaccessories|
-This Is J|1|clothingandaccessories|
+This Is J Sleepwear|1|clothingandaccessories|
 Thom Bargen|1|coffeeteaandalcohol|
 Thornbury Cider|1|coffeeteaandalcohol|
 Thread and Maple|0|sportshobbiesandoutdoors|
@@ -1073,6 +1115,7 @@ Topsy Farms|1|furnitureandhomegoods|
 Totem|1|electronics|
 Toys R Us Canada|0|babyandkids|
 Traffic|1|coffeeteaandalcohol|
+Tranquila Swimwear|0|clothingandaccessories|sustainable
 Transformer Table|0|furnitureandhomegoods|
 Tree Hugger|1|clothingandaccessories|
 Treeline Collective|0|clothingandaccessories|
@@ -1093,7 +1136,6 @@ Two Wheel Gear|0|clothingandaccessories|
 UBC Bookstore|1|entertainment|
 Umbra|0|furnitureandhomegoods|
 Uncommon Cider|1|coffeeteaandalcohol|
-Understance|0|clothingandaccessories|
 Ungalli|1|clothingandaccessories|
 Union Wood Co|1|furnitureandhomegoods|
 Unscented Company|0|furnitureandhomegoods,cosmeticsandtoiletries|
@@ -1119,6 +1161,7 @@ Village Cider|1|coffeeteaandalcohol|
 Visions Electronics|0|electronics,furnitureandhomegoods|
 Vivier|1|cosmeticsandtoiletries|
 Vivigro|1|furnitureandhomegoods|
+Volprive|1|clothingandaccessories|
 VSSL|1|coffeeteaandalcohol|
 Vybe|1|furnitureandhomegoods|
 Walnut St. Design Cards|1|furnitureandhomegoods|
@@ -1128,6 +1171,7 @@ Watier|1|cosmeticsandtoiletries|
 Wattle & Daub Tools|1|sportshobbiesandoutdoors|
 Waxwing Yarn Co|1|sportshobbiesandoutdoors|
 We Are One|1|sportshobbiesandoutdoors|
+Weirli|1|cosmeticsandtoiletries|
 Well Kept|0|cosmeticsandtoiletries|
 Welldunn|1|clothingandaccessories|
 West Ave|1|coffeeteaandalcohol|

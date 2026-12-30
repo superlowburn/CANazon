@@ -18,6 +18,10 @@ h1 { margin: 0 0 24px; font-size: clamp(28px, 4vw, 38px); line-height: 1.15; let
 .mode strong { font-size: 20px; }
 .mode small { margin-top: 3px; color: var(--muted); font-size: 15px; }
 footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 24px; color: var(--muted); font-size: 13px; }
+.more-from { margin-top: 20px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.more-from h2 { margin: 0 0 8px; font-size: 18px; }
+.more-from p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.more-from a { color: var(--red); font-weight: 700; }
 .status { color: var(--green); }
 .share { display: flex; align-items: center; gap: 8px; }
 .share button { width: 34px; height: 34px; padding: 8px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: #fff; cursor: pointer; }
