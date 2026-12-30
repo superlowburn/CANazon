@@ -63,6 +63,10 @@ function element(tagName) {
 }
 
 function matchesFixture(node, selector) {
+  if (selector.includes(' > ')) {
+    var parts = selector.split(' > ');
+    return matchesFixture(node, parts[1]) && node.parentNode && matchesFixture(node.parentNode, parts[0]);
+  }
   var not = selector.match(/:not\(\[([^=\]]+)="([^"]*)"\]\)/);
   if (not && node.getAttribute(not[1]) === not[2]) return false;
   var plain = selector.replace(/:not\([^)]*\)/g, '');
@@ -114,6 +118,14 @@ function contentHarness({ hydrated, pageType = 'search', state = 'us', madeInCan
         (selector === 'h2 a span' || selector === 'h2 span' || selector === 'h2')) {
       return titlesReady ? { textContent: title } : null;
     }
+    if (pageType === 'search-live') {
+      if (selector === '[data-cy="title-recipe"] a h2 span' || selector === '[data-cy="title-recipe"] a h2' || selector === 'h2.a-text-normal span') {
+        return titlesReady ? { textContent: title } : null;
+      }
+      if (selector === 'h2 span' || selector === 'h2' || selector === 'h2.a-size-mini span' || selector === '.s-line-clamp-1') {
+        return { textContent: brand || 'Kamik' };
+      }
+    }
     if ((pageType === 'best-sellers' || pageType === 'sponsored-section' || pageType === 'homepage' || pageType === 'homepage-live' || pageType === 'deals' || pageType === 'category-carousel' || pageType === 'generic-asin') &&
         selector === 'a.a-link-normal[href*="/dp/"]:not([aria-hidden="true"])') {
       return titlesReady ? { textContent: title } : null;
@@ -146,8 +158,9 @@ function contentHarness({ hydrated, pageType = 'search', state = 'us', madeInCan
     console: { log() {} },
     TNDetector: {
       init() {},
-      classify() {
+      classify(brandText, titleText) {
         classifications++;
+        context.lastClassify = { brand: brandText, title: titleText };
         return state === 'canadian'
           ? { state: 'canadian', madeInCanada, name: 'Test Canada', tags: [] }
           : state === 'us' ? { state: 'us', madeInUSA, name: 'Test USA' } : null;
@@ -161,6 +174,9 @@ function contentHarness({ hydrated, pageType = 'search', state = 'us', madeInCan
           if (selector === 'div[data-a-card-type="product"]') return nestedReady ? [nested] : [];
           if (selector === 'div[data-component-type="s-search-result"]') return [tile];
           return [];
+        }
+        if (pageType === 'search-live') {
+          return selector === 'div[data-component-type="s-search-result"]' ? [tile] : [];
         }
         if (pageType === 'nested') {
           if (selector === 'div[data-a-card-type="product"]') return [tile];
@@ -223,6 +239,7 @@ function contentHarness({ hydrated, pageType = 'search', state = 'us', madeInCan
     reports() { return reports; },
     counts() { return context.lastCounts; },
     classifications() { return classifications; },
+    lastClassify() { return context.lastClassify; },
     toolbar() { return inserted[0] ?? null; },
     setMode(mode) { messageListener({ type: 'tn-set-mode', mode }, null, function () {}); },
     setProduct(next) {
@@ -256,6 +273,19 @@ test('processes result tiles found by the configured selectors', () => {
 
   assert.equal(page.processed(), '1');
   assert.equal(page.tile.classList.contains('tn-frost'), true);
+});
+
+test('reads the current Amazon search title instead of the brand h2', () => {
+  const page = contentHarness({
+    hydrated: true,
+    pageType: 'search-live',
+    state: 'canadian',
+  });
+
+  assert.equal(page.processed(), '1');
+  assert.equal(page.lastClassify().brand, 'Kamik');
+  assert.equal(page.lastClassify().title, 'Amazon Basics Cast Iron Skillet');
+  assert.equal(page.tile.classList.contains('tn-canadian'), true);
 });
 
 test('processes Amazon Best Sellers product cards', () => {
@@ -347,6 +377,11 @@ test('configured selectors match product cards but not promos, and keep nested c
   const genericAsin = element('div');
   genericAsin.setAttribute('data-asin', 'B012345678');
   genericAsin.setAttribute('data-index', '4');
+  const bestsellersHub = element('div');
+  bestsellersHub.setAttribute('data-asin', 'B0FJN3BTPV');
+  const bestsellersHubItem = element('li');
+  bestsellersHubItem.className = 'a-carousel-card';
+  bestsellersHubItem.appendChild(bestsellersHub);
   const promo = element('div');
   promo.setAttribute('data-a-card-type', 'promo');
   const outer = element('div');
@@ -358,9 +393,10 @@ test('configured selectors match product cards but not promos, and keep nested c
   nested.setAttribute('data-testid', 'deal-card');
   outer.appendChild(nested);
 
-  const matched = configuredFixtureTiles([home, liveHome, otherOwnerAsin, deal, dealsX, otherDealOwner, carousel, blankCarousel, genericAsin, promo, outer, nested]);
+  const matched = configuredFixtureTiles([home, liveHome, otherOwnerAsin, deal, dealsX, otherDealOwner, carousel, blankCarousel, genericAsin, promo, outer, nested, bestsellersHub, bestsellersHubItem]);
 
-  assert.equal(matched.length, 6);
+  assert.equal(matched.length, 7);
+  assert.ok(matched.includes(bestsellersHub));
   assert.ok(matched.includes(home));
   assert.ok(matched.includes(liveHome));
   assert.ok(matched.includes(deal));

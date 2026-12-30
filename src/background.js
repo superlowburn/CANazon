@@ -4,7 +4,19 @@
 // permissions, so Chrome auto-runs them on Amazon with no per-site opt-in.
 'use strict';
 
+var WELCOME_URL = 'https://automadic.ai/extensions/canazon/welcome/?utm_source=canazon&utm_medium=extension&utm_campaign=welcome';
+var UNINSTALL_URL = 'https://automadic.ai/extensions/canazon/bye/?utm_source=canazon&utm_medium=extension&utm_campaign=bye';
 var latest = {}; // tabId -> counts
+
+chrome.runtime.onInstalled.addListener(function (details) {
+  if (details && details.reason === 'install') {
+    chrome.tabs.create({ url: WELCOME_URL });
+  }
+});
+
+if (chrome.runtime.setUninstallURL) {
+  chrome.runtime.setUninstallURL(UNINSTALL_URL);
+}
 
 chrome.runtime.onMessage.addListener(function (msg, sender) {
   if (msg && msg.type === 'tn-counts' && sender.tab && sender.tab.id != null) {

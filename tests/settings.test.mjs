@@ -27,6 +27,10 @@ test('settings page uses the approved plain-language modes', async () => {
   assert.match(html, /Pause CANazon/);
   assert.match(html, /Leave Amazon unchanged\./);
   assert.match(html, /Saved automatically/);
+  assert.match(html, /More from Automadic/);
+  assert.match(html, /FFS is a feed cleaner for X, Reddit and YouTube\./);
+  assert.match(html, /https:\/\/automadic\.ai\/extensions\/\?utm_source=canazon&amp;utm_medium=extension&amp;utm_campaign=crosspromo/);
+  assert.doesNotMatch(html, /Big Ugly Orange Face/i);
 });
 
 test('share controls open prefilled X and Facebook composers', async () => {

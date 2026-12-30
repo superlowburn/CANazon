@@ -28,6 +28,23 @@ t('Canadian made-in-Canada -> canadian, madeInCanada true (Kamik)', () => {
   assert.strictEqual(r.madeInCanada, true);
 });
 
+t('Kamik byline still matches when the live Amazon title omits the brand', () => {
+  const r = D.classify('Kamik', 'Icebreaker Insulated + Waterproof Snow Boots, Snow Boots for Men');
+  assert.strictEqual(r.state, 'canadian');
+  assert.strictEqual(r.name, 'Kamik');
+  assert.strictEqual(r.madeInCanada, true);
+});
+
+t('Lodge byline still matches when the live Amazon title omits the brand', () => {
+  const r = D.classify('Lodge', 'Cast Iron Skillet, Pre-Seasoned and Ready for Stove Top or Oven Use, 10.25", Black');
+  assert.strictEqual(r.state, 'us');
+  assert.strictEqual(r.madeInUSA, true);
+});
+
+t('refreshed wiki list includes Abaka', () => {
+  assert.strictEqual(D.classify('Abaka', 'Abaka wool sweater').state, 'canadian');
+});
+
 t('Canadian-owned/made-abroad byline prefix (Napoleon -> Napoleon BBQ)', () => {
   const r = D.classify('Napoleon', 'Napoleon');
   assert.strictEqual(r.state, 'canadian');
